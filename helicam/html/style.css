@@ -1,0 +1,329 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Consolas', 'Courier New', monospace;
+    color: #ffffff;
+    user-select: none;
+}
+
+#flir-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    color: #ffffff;
+}
+
+.hud-box {
+    position: absolute;
+    padding: 18px 24px;
+    color: #ffffff;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.95), 1px 1px 0 rgba(0, 0, 0, 0.9);
+    line-height: 1.35;
+}
+
+.top-left {
+    top: 0;
+    left: 0;
+}
+
+.top-right {
+    top: 0;
+    right: 0;
+    text-align: right;
+}
+
+.unit-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: #ffffff;
+}
+
+.signal-bars {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+.street-line {
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 2px;
+    margin-bottom: 4px;
+    color: #ffffff;
+}
+
+.telemetry-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 13px;
+    color: #ffffff;
+}
+
+.telemetry-row.right-align {
+    justify-content: flex-end;
+}
+
+.telemetry-row span {
+    opacity: 0.85;
+    font-size: 12px;
+}
+
+.telemetry-row strong {
+    font-size: 14px;
+    font-weight: 700;
+    min-width: 66px;
+    color: #ffffff;
+}
+
+.timestamp-block {
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #ffffff;
+}
+
+/* Bússola Superior */
+.compass-top {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #ffffff;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.95);
+}
+
+.compass-deg {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 2px;
+    color: #ffffff;
+}
+
+.compass-pointer {
+    font-size: 11px;
+    line-height: 1;
+    margin-bottom: 3px;
+    color: #ffffff;
+}
+
+.compass-strip-viewport {
+    width: 240px;
+    height: 34px;
+    overflow: hidden;
+    position: relative;
+}
+
+.compass-strip {
+    display: flex;
+    align-items: flex-start;
+    height: 100%;
+    will-change: transform;
+}
+
+.compass-tick-item {
+    flex: 0 0 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.compass-tick-line {
+    width: 1.5px;
+    height: 8px;
+    background: #ffffff;
+    margin-bottom: 3px;
+}
+
+.compass-tick-item.major .compass-tick-line {
+    height: 13px;
+}
+
+/* Retículo Central */
+.reticle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 110px;
+    height: 110px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.ret-tick {
+    position: absolute;
+    background: #ffffff;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.9);
+}
+
+.ret-tick.top { width: 2px; height: 18px; top: 0; left: 50%; transform: translateX(-50%); }
+.ret-tick.bottom { width: 2px; height: 18px; bottom: 0; left: 50%; transform: translateX(-50%); }
+.ret-tick.left { height: 2px; width: 18px; left: 0; top: 50%; transform: translateY(-50%); }
+.ret-tick.right { height: 2px; width: 18px; right: 0; top: 50%; transform: translateY(-50%); }
+
+.ret-gap {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.ret-gap.top { width: 2px; height: 8px; top: 28px; left: 50%; transform: translateX(-50%); }
+.ret-gap.bottom { width: 2px; height: 8px; bottom: 28px; left: 50%; transform: translateX(-50%); }
+.ret-gap.left { height: 2px; width: 8px; left: 28px; top: 50%; transform: translateY(-50%); }
+.ret-gap.right { height: 2px; width: 8px; right: 28px; top: 50%; transform: translateY(-50%); }
+
+/* Bloqueio no Veículo */
+.track-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 84px;
+    height: 84px;
+    transform: translate(-50%, -50%);
+    border: 1.5px solid #ffffff;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
+}
+
+.track-tag {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.veh-card {
+    position: absolute;
+    top: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    text-align: center;
+    white-space: nowrap;
+    line-height: 1.35;
+}
+
+/* Base Esquerda */
+.bottom-left {
+    bottom: 18px;
+    left: 18px;
+    padding: 0;
+}
+
+.mode-label, .lock-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #ffffff;
+}
+
+.mini-compass {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    width: 180px;
+}
+
+.mini-dir {
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.mini-scale {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mini-pointer {
+    font-size: 10px;
+    line-height: 1;
+    color: #ffffff;
+}
+
+.mini-ticks {
+    width: 100%;
+    height: 10px;
+    border-top: 1.5px solid #ffffff;
+    background-image: repeating-linear-gradient(
+        to right,
+        #ffffff 0,
+        #ffffff 1.5px,
+        transparent 1.5px,
+        transparent 14px
+    );
+}
+
+.controls-hint {
+    margin-top: 145px;
+    font-size: 11px;
+    color: #ffffff;
+    opacity: 0.9;
+}
+
+/* Mostradores Circulares Inferiores */
+.gauges-bottom {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: #ffffff;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.95);
+}
+
+.gauge-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.gauge-svg {
+    width: 78px;
+    height: 78px;
+}
+
+.gauge-arc, .gauge-circle {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2.2;
+}
+
+.gauge-hand {
+    stroke: #ffffff;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    transform-origin: 45px 45px;
+}
+
+.gauge-readout {
+    font-size: 15px;
+    font-weight: 700;
+    min-width: 44px;
+    color: #ffffff;
+}

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="flir-container" style="display: none;">
+        <!-- Topo Esquerdo: Unidade, Localização, Telemetria e Data/Hora -->
+        <div class="hud-box top-left">
+            <div class="unit-header">
+                <span class="signal-bars">▂▄▆█</span>
+                <span id="unit-title">POLICE AIR SUPPORT UNIT</span>
+            </div>
+            <div id="cam-street" class="street-line">---</div>
+            <div class="telemetry-row">
+                <span>SPD</span>
+                <strong id="spd-val">0 KTS</strong>
+                <span>HDG</span>
+                <strong id="hdg-val">000 °T</strong>
+            </div>
+            <div class="telemetry-row">
+                <span>ALT</span>
+                <strong id="alt-val">0 FT</strong>
+                <span id="light-status-inline">LIGHT OFF</span>
+            </div>
+            <div class="timestamp-block">
+                <div id="date-val">--/--/--</div>
+                <div id="time-val">--:--:-- Z</div>
+            </div>
+        </div>
+
+        <!-- Topo Centro: Bússola em Fita -->
+        <div class="compass-top">
+            <div id="compass-readout" class="compass-deg">000°T</div>
+            <div class="compass-pointer">▼</div>
+            <div class="compass-strip-viewport">
+                <div id="compass-strip" class="compass-strip"></div>
+            </div>
+        </div>
+
+        <!-- Topo Direito: Dados do Ponto / Alvo Mirado -->
+        <div class="hud-box top-right">
+            <div id="target-street" class="street-line">---</div>
+            <div class="telemetry-row right-align">
+                <span>SPD</span>
+                <strong id="tgt-spd-val">--- KTS</strong>
+                <span>HDG</span>
+                <strong id="tgt-hdg-val">--- °T</strong>
+            </div>
+            <div class="telemetry-row right-align">
+                <span>ELV</span>
+                <strong id="elv-val">0 FT</strong>
+                <span>SLT</span>
+                <strong id="slt-val">0 M</strong>
+            </div>
+            <div class="telemetry-row right-align">
+                <span>RAIO</span>
+                <strong id="radius-val">8.0 M</strong>
+                <span>FOV</span>
+                <strong id="fov-val">45°</strong>
+            </div>
+        </div>
+
+        <!-- Retículo Central -->
+        <div class="reticle">
+            <div class="ret-tick top"></div>
+            <div class="ret-tick bottom"></div>
+            <div class="ret-tick left"></div>
+            <div class="ret-tick right"></div>
+            <div class="ret-gap top"></div>
+            <div class="ret-gap bottom"></div>
+            <div class="ret-gap left"></div>
+            <div class="ret-gap right"></div>
+        </div>
+
+        <!-- Caixa de Bloqueio + Placa e Hash do Veículo -->
+        <div id="track-box" class="track-box" style="display: none;">
+            <div class="track-tag">LOCKED</div>
+            <div class="veh-card">
+                <div>PLACA: <span id="veh-plate">---</span></div>
+                <div>HASH: <span id="veh-hash">---</span></div>
+            </div>
+        </div>
+
+        <!-- Base Esquerda: Modo, Lock e Bússola Inferior -->
+        <div class="hud-box bottom-left">
+            <div id="vision-mode" class="mode-label">HDEO</div>
+            <div id="lock-status" class="lock-label">LOCK NONE</div>
+            <div class="mini-compass">
+                <span class="mini-dir">W</span>
+                <div class="mini-scale">
+                    <div class="mini-pointer">▼</div>
+                    <div class="mini-ticks"></div>
+                </div>
+                <span class="mini-dir">N</span>
+            </div>
+            <div class="controls-hint">[ESPAÇO] TRAVAR | [G] HOLOFOTE | [Y] VISÃO | [[ / ]] ZOOM</div>
+        </div>
+
+        <!-- Base Centro: Indicadores Circulares de Ângulo -->
+        <div class="gauges-bottom">
+            <div class="gauge-wrap">
+                <svg class="gauge-svg" viewBox="0 0 90 90">
+                    <path class="gauge-arc" d="M 15 45 A 30 30 0 1 1 45 75" />
+                    <line id="pitch-hand" class="gauge-hand" x1="45" y1="45" x2="45" y2="17" />
+                </svg>
+                <div id="pitch-val" class="gauge-readout">0°</div>
+            </div>
+
+            <div class="gauge-wrap">
+                <svg class="gauge-svg" viewBox="0 0 90 90">
+                    <circle class="gauge-circle" cx="45" cy="45" r="30" />
+                    <line id="yaw-hand" class="gauge-hand" x1="45" y1="45" x2="45" y2="17" />
+                </svg>
+                <div id="yaw-val" class="gauge-readout">0°</div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
